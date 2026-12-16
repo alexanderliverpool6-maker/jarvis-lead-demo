@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'">
+<title>JARVIS Business | Städassistent – testdemo</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#152233;line-height:1.55}
+main{width:min(980px,100%);margin:0 auto;padding:32px 18px 70px}
+header{margin-bottom:26px}
+.eyebrow{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:#335d88}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2;margin:8px 0}
+h2{font-size:1.12rem;margin:0 0 12px}
+p{margin:6px 0 14px}.muted{color:#53657a;font-size:.92rem}
+.notice{border-left:4px solid #476ca4;background:#e8f0fa;padding:12px 15px;border-radius:4px 10px 10px 4px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{padding:21px;background:white;border:1px solid #d6dfeb;border-radius:14px;box-shadow:0 4px 16px #14263d08}
+label{display:block;font-weight:650;font-size:.9rem;margin:0 0 6px}
+textarea,select{width:100%;font:inherit;border:1px solid #aebdd0;border-radius:10px;padding:12px;background:white;color:#162338}
+textarea{min-height:180px;resize:vertical}
+#reply{min-height:300px}
+button{border:0;border-radius:9px;padding:11px 16px;background:#1e4d7f;color:white;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{color:#1e4d7f;background:#e8eff8}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f1a832;outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.field{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #e6ecf2;padding:10px 0;font-size:.91rem}
+.field strong{min-width:105px}.field span{text-align:right;overflow-wrap:anywhere}
+#notice{min-height:25px;font-size:.9rem;color:#355779}
+footer{padding-top:22px;border-top:1px solid #d1dce8;margin-top:24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.field{display:block}.field span{display:block;text-align:left}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">JARVIS BUSINESS · PUBLIK TESTDEMO</div>
+<h1>Städassistent – förfrågan till svarsförslag</h1>
+<p class="muted">Enkel prototyp för att visa hur personal kan sortera en inkommande städförfrågan innan offert. Endast fiktiva exempel.</p>
+<p class="notice"><strong>Viktigt:</strong> Ingen riktig AI, offertprissättning, bokning eller mejlutskick. All bearbetning sker i denna webbläsare. Använd bara fiktiva exempel. Klistra inte in personuppgifter eller verkliga kundförfrågningar.</p>
+</header>
+<div class="layout">
+<section class="panel" aria-labelledby="input-heading">
+<h2 id="input-heading">1. Fiktiv kundförfrågan</h2>
+<label for="samples">Välj ett exempel</label>
+<select id="samples"><option value="">Egen fiktiv text</option></select>
+<p class="muted">Testa med flyttstädning, hemstädning eller kontorsstädning.</p>
+<label for="request">Meddelande (max 2 000 tecken)</label>
+<textarea id="request" maxlength="2000" spellcheck="true" placeholder="Skriv en fiktiv förfrågan här…"></textarea>
+<div class="controls"><button id="analyze" type="button">Analysera</button><button id="reset" type="button" class="secondary">Rensa</button></div>
+<p id="notice" role="status" aria-live="polite"></p>
+</section>
+<section class="panel" aria-labelledby="output-heading">
+<h2 id="output-heading">2. Förslag för mänsklig granskning</h2>
+<div id="result" aria-live="polite"><p class="muted">Ingen analys gjord ännu.</p></div>
+<label for="reply" style="margin-top:20px">Svarsförslag – redigerbart</label>
+<textarea id="reply" aria-label="Redigerbart svarsförslag" placeholder="Analysera exemplet för att se svarsförslaget…"></textarea>
+<div class="controls"><button id="copy" type="button" class="secondary" disabled>Kopiera text</button></div>
+<p class="muted">Kopiering skickar ingenting. Personalen måste kontrollera uppgifter, villkor och ordval innan eventuell extern kontakt.</p>
+</section>
+</div>
+<footer><p class="muted">Regelbaserad lokal demonstration. Den kan missa eller feltolka detaljer; inget är verifierat mot verkliga kunder. Ingen lagring i webbläsaren och inga nätverksanrop från demonstrationen.</p></footer>
+</main>
+<script src="cleaning_demo.js"></script>
+</body></html>
